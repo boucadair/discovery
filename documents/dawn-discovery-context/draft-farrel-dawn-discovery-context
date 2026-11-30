@@ -265,6 +265,8 @@ This document does not make any requests of IANA.
 {: #sec-security}
 # Security Considerations
 
+TBD
+
 {: #sec-privacy}
 # Privacy Considerations
 
@@ -281,6 +283,8 @@ protocols need to be kept private.
 
 {: #sec-operations}
 # Operational Considerations
+
+TBD
 
 # Acknowledgements
 
