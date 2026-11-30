@@ -124,8 +124,11 @@ Other terms are defined as they are used.
    *  Publication of information about the agent or agent resource to be discovered.
 
       An agent or agent resourse that is to be discovered must first publish information
-      about itself. This may be direct into a consolidated, public catalog or may be
-      into a local (perhaps organisational) catalog that has responsibility for further
+      about itself. This information comprises the Minimum Discoverable Information and
+      may be supplemented by descriptive and other data relevant to the agent resource.
+
+      This information may be stored direct into a consolidated, public catalog or may be
+      held in a local (perhaps organisational) catalog that has responsibility for further
       distribution of the information.
 
       Further, it is possible to consider placing detailed information about an agent or
@@ -139,15 +142,34 @@ Other terms are defined as they are used.
 
    *  Search based on a formalised encoding of search criteria.
 
+      The search phase may be based on natrual language, keywords, or may be intent-based. It
+      could utilise AI tools to resolve search requests, or could perform simple matches on 
+      the agent catalog. The result may be a single agent or tool, or may be a list of
+      candidate matches.
 
+      This step may be optional if the client already knows which AI resource it intends to use.
 
-   *  Discovery lookup based on a minimum viable dataset (protocol,
-      identifying properties) with return of a set of minimum
-      discoverable information (including reachability).
+   *  Discovery lookup.
+
+      Discovery lookup takes input that identifies an AI resource (called the Minimum Viable Dataset),
+      and returns reachability information and potentially other key data.
+
+      It is performed if the client does not already know the required information perhaps from
+      the search response or from other means such as configuration or cached storage.
 
    *  Reading of additional information.
 
+      Additional information may be important to allow the client to determine the suitability of 
+      the selected AI resource and may present details of how the AI resource can be invoked, how
+      it will perform, where it is located, and who manufactured it. This is too much information
+      to be returned during discovery lookup, but that process might provide a pointer to an
+      external file or other data source that can be read by the client.
+
    *  Capability exchange and negotiation.
+
+      After initial communication has been established with the chosen AI resource, the agent protocol
+      might be used so that the agent resource can announce futher details about its capabilities and
+      to allow negotiation of behaviors.
 
 {: #sec-flow}
 # Flow of Control
