@@ -249,9 +249,18 @@ Finally, the agent is able to enter into full communication with the agent resou
 
    *  Regisred discoverable information (MDI)
 
+      An entity registers a set of data to make it discoverable. The is at least the Minimum Discoverable Information (MDI), but may include 
+      additional information that may be of interest to a discovering client.
+
    *  Lookup keys (MVD)
 
+      When performing a lookup, the client must supply certain data that is used as a key into the catalog of registered AI resources. This
+      Minimum Viable Dataset (MVD) is a subset of the MDI.
+
    *  Discovered information (Discovery Information)
+
+      The discovered information (alternatively the Discovery Information) is the data returned by the discovery process when a lookup has been 
+      successful. This is a subset of the MDI and may, for disambiguation and clarity, also include the MVD.
 
    *  Referenced readable additional information
 
