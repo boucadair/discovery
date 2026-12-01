@@ -243,9 +243,20 @@ Finally, the agent is able to enter into full communication with the agent resou
 {: #sec-information}
 # Information
 
-   *  Wider web-style search
+This section outlines the different information stores that play a part in the AI agent discovery ecosystem.
+
+   *  Wider web-style search database
+
+      AI agents and tools may be searchable through web searches. That information can be collected from the AI resources or from the 
+      organizations that operate them. It is likely that it will be stored and curated by specialist companies as is the case for
+      web searches.
 
    *  Searchable catalog
+
+      A searchable catalog specific to AI resources may be maintained at several levels. A catalog of AI resources may be maintained 
+      internal to an organization for use by clients within that organization. An organization may choose to publish a catalog of 
+      AI resources that can be accessed by external parties, and that catalog may be consolidated with catalogs from other organizations
+      to produce a federated agent catalog.
 
    *  Regisred discoverable information (MDI)
 
@@ -265,10 +276,15 @@ Finally, the agent is able to enter into full communication with the agent resou
    *  Referenced readable additional information
 
       As previously mentioned, there may be a lot of useful information about an agent resources that a client would like to see, but which is
-      far too detailed to put in a discovery lookup response. This can be addressed by providing a pointer in the lookup response that leads the client to 
-      a data record that it can read. This may be something akin to the Manufacturer Usage Description (MUD) {{?RFC8520}}.
+      far too detailed to put in a discovery lookup response. This can be addressed by providing a pointer in the lookup response or in the 
+      capabilities exchange (see below) that leads the client to s data record that it can read. This may be something akin to the Manufacturer
+      Usage Description (MUD) {{?RFC8520}}.
 
    *  Capabilities exchange and negotiation
+
+      Further details about an AI resource or even about a particular instance of an AI resource can be exchanged in direct communications between
+      the client and the agent resource. This may be looked on as a bootstrap to the communications and subsequent requests, and it is possible that
+      the client, on receiving this information, utilizes parameter negotiation or even drops the AI resource.
 
 {: #sec-iana}
 # IANA Considerations
