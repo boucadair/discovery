@@ -177,7 +177,8 @@ Other terms are defined as they are used.
 {{fig-flow}} presents the flow of control for the component functions of
 the discovery ecosystem that are described in {{sec-lifecycle}}. A brief
 explanation is provided after the figure.
-~~~~
+
+
  __________                 ______________                 __________ 
 |          |               |              |               |          |
 | Client/  |               | Agent Index  |               |  Agent   |
@@ -216,7 +217,7 @@ explanation is provided after the figure.
 |          |<-------------------------------------------->|          |
 |          |                                              |          |
  ----------                                                ---------- 
-~~~~
+
 {: #fig-flow title="Discovery Ecosystem Flow of Control" artwork-align="center"}
 
 The flow starts at the agent resource on the right of the figure. It publishes its information to the agent
