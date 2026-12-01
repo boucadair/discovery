@@ -264,6 +264,10 @@ Finally, the agent is able to enter into full communication with the agent resou
 
    *  Referenced readable additional information
 
+      As previously mentioned, there may be a lot of useful information about an agent resources that a client would like to see, but which is
+      far too detailed to put in a discovery lookup response. This can be addressed by providing a pointer in the lookup response that leads the client to 
+      a data record that it can read. This may be something akin to the Manufacturer Usage Description (MUD) {{?RFC8520}}.
+
    *  Capabilities exchange and negotiation
 
 {: #sec-iana}
