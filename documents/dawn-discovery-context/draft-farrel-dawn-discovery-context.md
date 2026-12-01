@@ -221,7 +221,7 @@ explanation is provided after the figure.
 {: #fig-flow title="Discovery Ecosystem Flow of Control" artwork-align="center"}
 
 The flow starts at the agent resource on the right of the figure. It publishes its information to the agent
-catalog and to a capabilities file if one is used. This step is called "Capability Exposure" in {{!draft-farrel-dawn-terminology}}.
+catalog and to a capabilities file if one is used. This step is called "Capability Exposure" in {{!I-D.farrel-dawn-terminology}}.
 
 Registration to the agent registry may be made direct by the agent resource or from the agent catalog.
 
