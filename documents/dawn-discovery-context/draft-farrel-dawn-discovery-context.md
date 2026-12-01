@@ -94,7 +94,7 @@ so it will be a matter of personal taste which the reader wants to see first.
 {: #sec-terms}
 ## Terminology
 
-This document uses the following terms as defined in {{!draft-farrel-dawn-terminology}}. 
+This document uses the following terms as defined in {{!I-D.farrel-dawn-terminology}}. 
 Other terms are defined as they are used.
 
 - Agent
