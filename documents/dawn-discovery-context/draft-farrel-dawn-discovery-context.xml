@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!DOCTYPE rfc []>
+<!DOCTYPE rfc SYSTEM "rfc2629.dtd" [
+<!ENTITY RFC8520 SYSTEM "http://xml.resource.org/public/rfc/bibxml/reference.RFC.8520.xml">
+<!ENTITY I-D.farrel-dawn-terminology SYSTEM "http://xml2rfc.ietf.org/public/rfc/bibxml3/reference.I-D.farrel-dawn-terminology.xml">
+]>
 <?rfc tocompact="yes"?>
 <?rfc tocindent="yes"?>
 <?rfc compact="yes"?>
@@ -450,58 +454,12 @@
 
     <references anchor="sec-normative-references">
       <name>Normative References</name>
-      <reference anchor="I-D.farrel-dawn-terminology">
-        <front>
-          <title>Terminology for the Discovery of Agents With Names (DAWN)</title>
-          <author fullname="Adrian Farrel" initials="A." surname="Farrel">
-            <organization>Old Dog Consulting</organization>
-          </author>
-          <author fullname="Kehan Yao" initials="K." surname="Yao">
-            <organization>China Mobile</organization>
-          </author>
-          <author fullname="Roland Schott" initials="R." surname="Schott">
-            <organization>Deutsche Telekom</organization>
-          </author>
-          <author fullname="Nic Williams" initials="N." surname="Williams">
-            <organization>Infoblox</organization>
-          </author>
-          <date day="2" month="November" year="2026"/>
-          <abstract>
-            <t>The proliferation of distributed Artificial Intelligence (AI) systems
-               and agents has created a need for interoperable mechanisms for
-               components of AI systems to discover each other.
-
-               This document defines terminology for Discovery of Agents With Names
-               (DAWN), focusing on the terms necessary to describe the discovery of
-               information about AI systems and resources (e.g., AI agents).  The
-               intention is that this common set of terms can be used by other
-               documents related to DAWN and so achieve consistency of meaning
-               across the space.</t>
-          </abstract>
-        </front>
-        <seriesInfo name="Internet-Draft" value="draft-farrel-dawn-terminology-07"/>
-      </reference>
+      &I-D.farrel-dawn-terminology;
     </references>
 
     <references anchor="sec-informative-references">
       <name>Informative References</name>
-
-      <reference anchor="RFC8520">
-        <front>
-          <title>Manufacturer Usage Description Specification</title>
-          <author fullname="E. Lear" initials="E." surname="Lear"/>
-          <author fullname="R. Droms" initials="R." surname="Droms"/>
-          <author fullname="D. Romascanu" initials="D." surname="Romascanu"/>
-          <date month="March" year="2019"/>
-          <abstract>
-            <t>This memo specifies a component-based architecture for Manufacturer Usage Descriptions (MUDs). The goal of MUD is to provide a means for end devices to signal to the network what sort of access and network functionality they require to properly function. The initial focus is on access control. Later work can delve into other aspects.</t>
-            <t>This memo specifies two YANG modules, IPv4 and IPv6 DHCP options, a Link Layer Discovery Protocol (LLDP) TLV, a URL, an X.509 certificate extension, and a means to sign and verify the descriptions.</t>
-          </abstract>
-        </front>
-        <seriesInfo name="RFC" value="8520"/>
-        <seriesInfo name="DOI" value="10.17487/RFC8520"/>
-      </reference>
-
+      &RFC8520;
     </references>
 
   </back>
