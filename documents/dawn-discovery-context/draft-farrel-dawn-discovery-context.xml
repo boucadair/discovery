@@ -110,7 +110,7 @@
        </ul>
 
        <t>This document includes all three approaches, but each approach depends on the other two,
-          so it will be a matter of personal taste which the reader wants to see first.</t>
+          so it will be a matter of personal taste which the reader wants to read first.</t>
 
      </section>
 
@@ -183,16 +183,19 @@
          <t>Publication of information about the agent or agent resource to be discovered.</t>
 
          <t>An agent or agent resourse that is to be discovered must first publish information
-            about itself. This information comprises the Minimum Discoverable Information and
-            may be supplemented by descriptive and other data relevant to the agent resource.  </t>
+            about itself or have that information published by a third party (such as a management
+            tool) on its behalf. This information comprises the Minimum Discoverable Information and
+            may be supplemented by other information beyond the scope of DAWN such as descriptions 
+            and other data relevant to the agent resource.</t>
 
          <t>This information may be stored direct into a consolidated, public catalog or may be
             held in a local (perhaps organisational) catalog that has responsibility for further
             distribution of the information.</t>
 
          <t>Further, it is possible to consider placing detailed information about an agent or
-            agent resource into a file that can be signed and retrieved (read) by authorised
-            parties.</t>
+            agent resource into a file that can be signed and retrieved (read) by authorized
+            parties. And it is even possible that some of the information is dynamic and is 
+            maintained on the agent itself.</t>
        </li>
 
        <li>
@@ -203,10 +206,10 @@
        </li>
 
        <li>
-         <t>Search based on a formalised encoding of search criteria.</t>
+         <t>Search based on a formalized encoding of search criteria.</t>
 
-         <t>The search phase may be based on natrual language, keywords, or may be intent-based. It
-            could utilise AI tools to resolve search requests, or could perform simple matches on
+         <t>The search phase may be based on natural language, keywords, or may be intent-based. It
+            could utilize AI tools to resolve search requests, or could perform simple matches on
             the agent catalog. The result may be a single agent or tool, or may be a list of
             candidate matches.</t>
 
@@ -230,14 +233,14 @@
             the selected AI resource and may present details of how the AI resource can be invoked, how
             it will perform, where it is located, and who manufactured it. This is too much information
             to be returned during discovery lookup, but that process might provide a pointer to an
-            external file or other data source that can be read by the client.</t>
+            external resource (such as a file or other data source) that can be read by the client.</t>
        </li>
 
        <li>
          <t>Capability exchange and negotiation.</t>
 
          <t>After initial communication has been established with the chosen AI resource, the agent protocol
-            might be used so that the agent resource can announce futher details about its capabilities and
+            might be used so that the agent resource can announce further details about its capabilities and
             to allow negotiation of behaviors.</t>
        </li>
      </ul>
@@ -255,8 +258,8 @@
        <![CDATA[
  ----------                 --------------                 ----------
 |          |               |              |               |          |
-| Client/  |               | Agent Index  |               |  Agent   |
-|  User /  |   Publish     |   Registry   |               | Resource |
+| Client/  |               |    Agent     |               |  Agent   |
+|  User /  |   Publish     |   Databases  |               | Resource |
 |   Agent  |   Catalog     |              |               |          |
 |          |   Location    |   ---------  |               |          |
 |          |<--------------|  |  Agent  | |  Publication  |          |
@@ -280,7 +283,7 @@
 |          |                --------------                |          |
 |          |   Read Caps   |              |  Publication  |          |
 |          |-------------->| Capabilities |<--------------|          |
-|          |<--------------|     File     |               |          |
+|          |<--------------|    Details   |               |          |
 |          |   Read Rsp    |              |               |          |
 |          |                --------------                |          |
 |          |                                              |          |
@@ -302,7 +305,7 @@
 
      <t>Registration to the agent registry may be made direct by the agent resource or from the agent catalog.</t>
 
-     <t>The location of the agent catalog is advertised or discovered by other agents/users/clients. This step may form part of DAWN.</t>
+     <t>The location of the agent catalog is advertized or discovered by other agents/users/clients. This step may form part of DAWN.</t>
 
      <t>Any agent (on the left of the figure) can search the catalog to find a list of potential agent resources to communicate with. It may
         cache the results, and selects one that it wishes to communicate with.</t>
@@ -311,7 +314,7 @@
         capabilities file that might exist for the agent resource. Again, the agent may cache the result. This step in the flow of control corresponds to
         DAWN.</t>
 
-     <t>The agent may read the capabilities file and decide to select a different agent resource, or to continue with the one first selected.</t>
+     <t>The agent may read the capabilities details and decide to select a different agent resource, or to continue with the one first selected.</t>
 
      <t>The agent then bootstraps its communications with the agent resource. This step may include an exchange of capabilities and potentially
         the negotiation of behaviors.</t>
