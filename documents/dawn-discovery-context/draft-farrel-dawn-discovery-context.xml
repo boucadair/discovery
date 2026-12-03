@@ -260,7 +260,7 @@
         explanation is provided after the figure.</t>
 
      <figure anchor="fig-flow">
-       <name>Successful LS synchronization</name>
+       <name>Flow of Control</name>
        <artwork name="" type="" align="left" alt="">
        <![CDATA[
  ----------                 --------------                 ----------
@@ -302,32 +302,98 @@
 |          |                                              |          |
  ----------                                                ----------
 
-     ]]>
-     </artwork>
+       ]]>
+       </artwork>
      </figure>
 
+     <t>The sequence of events in the discovery ecosystem, shown in {{fig-flow}} is as follows:
 
-     <t>The flow starts at the agent resource on the right of the figure. It publishes its information to the agent
-        catalog and to a capabilities resource if one is used. This step is called "Capability Exposure" in <xref target="I-D.farrel-dawn-terminology"/>.</t>
+     <ul>
+       <li>
+         <t>The flow starts at the agent resource on the right of the figure. It publishes its information to the agent
+            catalog and to a capabilities resource if one is used. This step is called "Capability Exposure" in <xref target="I-D.farrel-dawn-terminology"/>.</t>
+       </li>
+       <li>
+         <t>Registration to the agent registry may be made direct by the agent resource or from the agent catalog. Note that the agent catalog and agent registry 
+            are functionally distinct entities, but could be implemented as coresident or even as the same component.</t>
+       </li>
+       <li>
+         <t>The location of the agent catalog is advertized or discovered by other agents/users/clients. This step is an essential preconditipn for DAWN.</t>
+       </li>
+       <li>
+         <t>Any agent (on the left of the figure) can search the catalog to find a list of potential agent resources to communicate with. It may
+            cache the results, and selects one that it wishes to communicate with.</t>
+       </li>
+       <li>
+         <t>The agent then performs a discovery lookup to find the critical details necessary to communicate with the agent resource and the location of any
+            capabilities reource that might exist for the agent resource. Again, the agent may cache the result. This step in the flow of control corresponds to
+            DAWN.</t>
+       </li>
+       <li>
+         <t>The agent may read information from the capabilities resource and decide to select a different agent resource, or to continue with the one first selected.</t>
+       </li>
+       <li>
+         <t>The agent then bootstraps its communications with the agent resource. This step may include an exchange of capabilities and potentially
+            the negotiation of behaviors.</t>
+       </li>
+       <li>
+         <t>Finally, the agent is able to enter into full communication with the agent resource.</t>
+       </li>
+     </ul>
 
-     <t>Registration to the agent registry may be made direct by the agent resource or from the agent catalog. Note that the agent catalog and agent registry 
-        are functionally distinct entities, but could be implemented as coresident or even as the same component.</t>
+     <t>The flow of events may be alternatively represented in {{fig-flow2}}.</t>
 
-     <t>The location of the agent catalog is advertized or discovered by other agents/users/clients. This step is an essential preconditipn for DAWN.</t>
+     <figure anchor="fig-flow2">
+       <name>Alternative View of Flow of Events</name>
+       <artwork name="" type="" align="left" alt="">
+       <![CDATA[
++------------+  +---------+  +-----------+  +---------+  +----------+
+|Discovering |  |   DAWN  |  |AI catalog/|  |   DAWN  |  |Discovered|
+|   entity   |  |   org.  |  |  index    |  |  agent  |  |  entity  |
+|(user/agent)|  |discovery|  |(not DAWN) |  |discovery|  | (agent)  |
++-----+------+  +-----+---+  +-----+-----+  +----+----+  +-----+----+
+      |               |            |             |             |
+      | 1. Find the   |            |             |             |
+      | index/catalog |            |             |             |
+      |-------------->|            |             |             |
+      |               |            |             |             |
+      | 2. Catalog    |            |             |             |
+      | location, MDI |            |             |             |
+      |<--------------|            |             |             |
+      |               |            |             |             |
+      | 3. Search catalog by capability          |             |
+      |--------------------------->|             |             |
+      |               |            |             |             |
+      | 4. Agent names|            |             |             |
+      |<---------------------------|             |             |
+      |               |            |             |             |
+      | 5. Find agent by name      |             |             |
+      |----------------------------------------->|             |
+      |               |            |             |             |
+      | 6. Agent location, MDI     |             |             |
+      |<-----------------------------------------|             |
+      |               |            |             |             |
+      | 7. Connect: authenticate, authorise,     |             |
+      |    negotiate capabilities, session       |             |
+      |------------------------------------------------------->|
+      |               |            |             |             |
+      | 8. Communicate (native agent protocol)   |             |
+      |<------------------------------------------------------>|
+      |               |            |             |             |
 
-     <t>Any agent (on the left of the figure) can search the catalog to find a list of potential agent resources to communicate with. It may
-        cache the results, and selects one that it wishes to communicate with.</t>
-
-     <t>The agent then performs a discovery lookup to find the critical details necessary to communicate with the agent resource and the location of any
-        capabilities reource that might exist for the agent resource. Again, the agent may cache the result. This step in the flow of control corresponds to
-        DAWN.</t>
-
-     <t>The agent may read information from the capabilities resource and decide to select a different agent resource, or to continue with the one first selected.</t>
-
-     <t>The agent then bootstraps its communications with the agent resource. This step may include an exchange of capabilities and potentially
-        the negotiation of behaviors.</t>
-
-     <t>Finally, the agent is able to enter into full communication with the agent resource.</t>
+  1-2  DAWN organisational discovery: find the organisation's AI
+       catalog or database and the MDI needed to reach it.
+  3-4  Agent capability search: query the catalog found in step 2
+       for agents offering a needed capability, returning agent
+       names. Not in DAWN scope (catalog/registry protocols).
+  5-6  DAWN agent discovery: resolve the agent name from step 4 to
+       get its network location and MDI.
+  7    Direct connection using the location and MDI from step 6.
+  8    Communication over the agent's native protocol.       
+       ]]>
+       </artwork>
+     </figure>
+       
    </section>
 
    <section anchor="sec-information">
