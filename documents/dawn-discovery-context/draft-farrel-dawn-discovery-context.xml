@@ -134,6 +134,9 @@
            <t>Capability</t>
          </li>
          <li>
+           <t>Capability Card</t>
+         </li>
+         <li>
            <t>Capability Exchange</t>
          </li>
          <li>
@@ -301,20 +304,21 @@
 
 
      <t>The flow starts at the agent resource on the right of the figure. It publishes its information to the agent
-        catalog and to a capabilities file if one is used. This step is called "Capability Exposure" in <xref target="I-D.farrel-dawn-terminology"/>.</t>
+        catalog and to a capabilities resource if one is used. This step is called "Capability Exposure" in <xref target="I-D.farrel-dawn-terminology"/>.</t>
 
-     <t>Registration to the agent registry may be made direct by the agent resource or from the agent catalog.</t>
+     <t>Registration to the agent registry may be made direct by the agent resource or from the agent catalog. Note that the agent catalog and agent registry 
+        are functionally distinct entities, but could be implemented as coresident or even as the same component.</t>
 
-     <t>The location of the agent catalog is advertized or discovered by other agents/users/clients. This step may form part of DAWN.</t>
+     <t>The location of the agent catalog is advertized or discovered by other agents/users/clients. This step is an essential preconditipn for DAWN.</t>
 
      <t>Any agent (on the left of the figure) can search the catalog to find a list of potential agent resources to communicate with. It may
         cache the results, and selects one that it wishes to communicate with.</t>
 
      <t>The agent then performs a discovery lookup to find the critical details necessary to communicate with the agent resource and the location of any
-        capabilities file that might exist for the agent resource. Again, the agent may cache the result. This step in the flow of control corresponds to
+        capabilities reource that might exist for the agent resource. Again, the agent may cache the result. This step in the flow of control corresponds to
         DAWN.</t>
 
-     <t>The agent may read the capabilities details and decide to select a different agent resource, or to continue with the one first selected.</t>
+     <t>The agent may read information from the capabilities resource and decide to select a different agent resource, or to continue with the one first selected.</t>
 
      <t>The agent then bootstraps its communications with the agent resource. This step may include an exchange of capabilities and potentially
         the negotiation of behaviors.</t>
@@ -346,7 +350,7 @@
        </li>
 
        <li>
-         <t>Regisred discoverable information (MDI)</t>
+         <t>Registered discoverable information (MDI)</t>
 
          <t>An entity registers a set of data to make it discoverable. The is at least the Minimum Discoverable Information (MDI), but may include
             additional information that may be of interest to a discovering client.</t>
@@ -371,10 +375,20 @@
 
          <t>As previously mentioned, there may be a lot of useful information about an agent resources that a client would like to see, but which is
             far too detailed to put in a discovery lookup response. This can be addressed by providing a pointer in the lookup response or in the
-            capabilities exchange (see below) that leads the client to s data record that it can read. This may be something akin to the Manufacturer
-            Usage Description (MUD) <xref target="RFC8520"/>.</t>
+            capabilities exchange (see below) that leads the client to a data record that it can read. This may be a capability card or something akin
+            to the Manufacturer Usage Description (MUD) <xref target="RFC8520"/>.</t>
        </li>
 
+       <li>
+
+         <t>Dynamic of volatile information</t>
+
+         <t>Some data specific to an AI resource may be changeable. While it is possible to update the data stores mentioned above, this may
+            be impractical because of the volume of data and the rate at which it changes. Such data may be better stored in the AI resource
+            itself from where it can be read as part of the capabilities exchange described below.</t>
+
+       </li>
+       
        <li>
          <t>Capabilities exchange and negotiation</t>
 
