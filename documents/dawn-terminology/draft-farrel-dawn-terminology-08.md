@@ -49,7 +49,7 @@ author:
 
 The proliferation of distributed Artificial Intelligence (AI) systems and 
 agents has created a need for interoperable mechanisms for components of AI 
-systems to discover each other.
+systems to discover each other using a name-based index system.
 
 This document defines terminology for Discovery of Agents With Names (DAWN), focusing
 on the terms necessary to describe the discovery of information about AI systems and
@@ -77,14 +77,15 @@ needed.
 Today, where automated discovery of AI agents exists, it is typically handled through
 proprietary directories or platform-specific mechanisms.  These
 approaches do not scale across organisational boundaries and create
-fragmented ecosystems where entities cannot find entities managed by
+fragmented ecosystems where entities cannot find other entities managed by
 other organisations.
 
 An interoperable mechanism for the discovery of AI systems and
 resources (e.g., AI agents) is needed that builds on existing
 protocols and tools, benefits from an established trust model, supports
 proven delegation and federation architectures, and allows organisations
-to independently publish discovery information.
+to independently publish discovery information. Such a mechanism needs to
+use a name-based index system.
 
 This document defines common terminology for use in documents that discuss
 Discovery of Agents With Names (DAWN).
@@ -144,8 +145,8 @@ in {{term-table}}.
 |              | Discovery Scope                  |
 | Capability   |                                  |
 |              | Function                         |
-|              | Attributes                       |
-|              | Properties                       |
+|              | Attribute                        |
+|              | Property                         |
 |              | Capability Card                  |
 |              | Trust Indicator                  |
 | Registration |                                  |
@@ -164,8 +165,8 @@ Agent:
   user, organisation, or system.  An agent may initiate interactions
   with other entities, make decisions, and perform tasks.
 
-AI Agents:
-: A specific class of agent that employ artificial intelligence
+AI Agent:
+: An instance of a specific class of agent that employs artificial intelligence
   techniques.
 
 AI Resource:
@@ -180,8 +181,8 @@ AI system:
   content generation, recommendations, or decisions, to achieve objectives.  An AI system may
   comprise multiple interacting components such as AI agents or AI resources.
 
-Attributes:
-: The properties, features, capabilities, skills, etc., that an entity
+Attribute:
+: A property, feature, capability, skill, etc., that an entity
   possesses or may have access to, such as skill type,
   communication language, capacity, task description, contact information,
   ID, etc. The attributes of an entity form a full detailed set of information
@@ -195,7 +196,7 @@ Capability:
 
 Capability Card:
 : A structured, machine-readable description of an entity's
-  capabilities and interface.  Variants include agent cards, task cards,
+  capabilities and the way to interface to the entity.  Variants include agent cards, task cards,
   resource cards, tool cards, and skill cards depending on the type of
   entity. A capability card may also include human-readable information
   as well as authentication/security certification data.
@@ -240,7 +241,7 @@ Discovery:
   interaction. In the context of DAWN, the discovery process is about
   how a client can discover public properties of AI agents or AI resources
   to facilitate subsequent interactions such as selection, invocation, or
-  communication. Specifically, this not include open-ended searches, semantic 
+  communication. Specifically, this not does include open-ended searches, semantic 
   matching ranking, or selection of an AI resource based on capabilities or
   user intent.
   
@@ -287,11 +288,11 @@ Named Entity:
 : An entity that is identified by a stable name within a naming system.
   The naming system may be hierarchical (e.g., DNS) or flat.
 
-Properties:
-: The discoverable characteristics of an entity.  Properties include, but
+Property:
+: A discoverable characteristic of an entity.  Properties include, but
   are not limited to, communication protocols, capability cards, location,
-  trust indicators, and operational status. (Compare with attributes.) In 
-  DAWN, the properties are those needed to determine a communication means (i.e.,
+  trust indicators, and operational status. (Compare with attribute.) In 
+  DAWN, the properties are those needed by a client for it to be able to determine a communication means (i.e.,
   a protocol) and achieve communication. 
 
 Registrar:
@@ -359,5 +360,5 @@ The authors wish to acknowledge the contributions of participants in
 the DAWN discussions that shaped this document.
 
 Jim Mozley, Med Boucadair, Chenguang Du, Daniel King, Benoit Claise,
-Kaveh Ranjbar, Muhammad Awais Jadoon, and Aditya Dogra, Frank Brockners
-provided useful reviews of this document.
+Kaveh Ranjbar, Muhammad Awais Jadoon, Aditya Dogra, Frank Brockners,
+and John Kristoff provided useful reviews of this document.
